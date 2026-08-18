@@ -44,14 +44,14 @@ ansible web -i inventory.ini -m user -a "name=dev1 uid=2000 groups=dev-team shel
 
 -----------------------------------------------------------------------------------------------------------------------
 
-1️⃣ Create Teams / Groups
+## 1.Create Teams / Groups
 
 You have three groups: dev-team, devops-team, admin-group
 
 ![alt text](./images/image.png)
 
 
-2️⃣ Add Users (with custom UID and login shells)
+## 2.Add Users (with custom UID and login shells)
 
 You need 3 users per team, UID starting from 2000, and different shells.
 
@@ -67,7 +67,7 @@ Dev03:
 
 ![alt text](./images/image-3.png)
 
-3️⃣ create devops users
+## 3.create devops users
 
 
 
@@ -84,7 +84,7 @@ devops03	2005	devops-team	/usr/bin/zsh
 
 ![alt text](./images/image-6.png)
 
-4. Create Admin Users
+## 4.Create Admin Users
 
 Three users are created for the Admin group.
 
@@ -99,15 +99,15 @@ admin03	2008	admin-group	/bin/sh
 
 ![alt text](./images/image-9.png)
 
-05. Verify All Users and UIDs
+## 5.Verify All Users and UIDs
 
 ![alt text](./images/image-10.png)
 
-06. Verify Login Shells
+## 6.Verify Login Shells
 
 ![alt text](./images/image-11.png)
 
-07. Configure Password Policy
+## 7.Configure Password Policy
 
 A password policy is configured for users.
 
@@ -119,7 +119,7 @@ Warning period: 7 days
 
 ![alt text](./images/image-12.png)
 
-08. Configure Sudo Access
+## 8.Configure Sudo Access
 Sudo access is provided to:
 
 devops-team
@@ -127,7 +127,7 @@ admin-group
 
 ![alt text](./images/image-13.png)
 
-09. Create Personal Workspaces
+## 9.Create Personal Workspaces
 
 Each user gets a personal workspace inside their home directory.
 
@@ -143,7 +143,7 @@ Owner  -> Full Access
 Group  -> Read + Execute
 Others -> No Access
 
-10. Create Team Collaboration Directories
+## 10.Create Team Collaboration Directories
 
 Base directory:
 
@@ -162,7 +162,7 @@ Admin
 ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/teams/admin state=directory owner=root group=admin-group mode=2775"
 ![alt text](./images/image-17.png)
 
-11. Create Project Directories
+## 11.Create Project Directories
 
 Three projects are created:
 
@@ -191,7 +191,7 @@ WebApp	dev01	dev-team
 API	devops01	devops-team
 Mobile	admin01	admin-group
 
-12. Create Shared Resources Directory
+## 12.Create Shared Resources Directory
 
 All teams should have read/write access.
 
@@ -205,7 +205,7 @@ All users are members of all-teams.
 
 ![alt text](./images/image-22.png)
 
-13. Shared Resources
+## 13.Shared Resources
 
 Requirement:
 
@@ -213,13 +213,13 @@ All teams read/write access
 
 ![alt text](./images/image-23.png)
 
-14. Archive: All users read-only access
+## 14.Archive: All users read-only access
 
 ![alt text](./images/image-24.png)
 
 ![alt text](./images/image-25.png)
 
-15. Create Admin Area
+## 15.Create Admin Area
 
 Only the admin-group should have full access.
 
