@@ -1,0 +1,26 @@
+---
+- name: Configure Nginx log rotation
+  hosts: workers
+  become: yes
+
+  tasks:
+    - name: Install logrotate
+      apt:
+        name: logrotate
+        state: present
+
+    - name: Configure Nginx log rotation
+      copy:
+        dest: /etc/logrotate.d/nginx
+        mode: '0644'
+        content: |
+          /var/log/nginx/*.log {
+              daily
+              size 100M
+              rotate 10
+              missingok
+              notifempty
+              compress
+              delaycompress
+              copytruncate
+          }

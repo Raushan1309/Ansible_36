@@ -1,0 +1,12 @@
+---
+- name: Demonstrate linear free
+  hosts: workers
+  become: yes
+  strategy: linear
+
+  tasks:
+    - name: Show hostname
+      command: hostname
+
+    - name: Show nginx status
+      command: systemctl is-active nginx

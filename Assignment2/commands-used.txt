@@ -1,0 +1,37 @@
+ANSIBLE ASSIGNMENT 2 - COMMANDS USED
+
+cd ~/Documents/Ansible_35/Ansible_35/Assignment2
+
+find ~ -type f -name "*.pem" 2>/dev/null
+chmod 400 /home/arjun/Downloads/ansible-key.pem
+
+ansible workers -i inventory -m ping
+
+ansible-playbook -i inventory nginx.yml
+ansible workers -i inventory -m shell -a "nginx -v"
+
+ansible-playbook -i inventory logrotate.yml
+ansible workers -i inventory -m shell -a "cat /etc/logrotate.d/nginx"
+ansible workers -i inventory -m shell -a "logrotate -d /etc/logrotate.d/nginx"
+
+ansible-playbook -i inventory apache.yml
+ansible workers -i inventory -m shell -a "systemctl is-active apache2"
+ansible workers -i inventory -m shell -a "ss -tlnp | grep 8080"
+
+ansible-playbook -i inventory websites.yml
+
+ansible-playbook -i inventory reverse-proxy.yml
+
+ansible workers -i inventory -m shell -a "systemctl is-active nginx && systemctl is-active apache2"
+ansible workers -i inventory -m shell -a "curl -s http://localhost"
+
+ansible workers -i inventory -b -m shell -a "crontab -l | grep switch-website"
+ansible workers -i inventory -b -m shell -a "/usr/local/bin/switch-website.sh"
+ansible workers -i inventory -m shell -a "curl -s http://localhost"
+
+ansible-playbook -i inventory serial.yml
+ansible-playbook -i inventory strategy.yml
+
+# Strategy demonstration:
+# strategy: linear
+# strategy: free

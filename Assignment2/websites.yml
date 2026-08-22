@@ -1,0 +1,72 @@
+---
+- name: Configure websites and Apache
+  hosts: workers
+  become: yes
+
+  tasks:
+    - name: Create Tanya website
+      copy:
+        dest: /var/www/tanya.html
+        content: |
+          <html>
+          <body>
+          <h1>Welcome to Tanya Website</h1>
+          </body>
+          </html>
+
+    - name: Create Heena website
+      copy:
+        dest: /var/www/heena.html
+        content: |
+          <html>
+          <body>
+          <h1>Welcome to Heena Website</h1>
+          </body>
+          </html>
+
+    - name: Create active website
+      copy:
+        src: /var/www/tanya.html
+        dest: /var/www/html/index.html
+        remote_src: yes
+
+    - name: Configure Apache on port 8080
+      lineinfile:
+        path: /etc/apache2/ports.conf
+        regexp: '^Listen 80$'
+        line: 'Listen 8080'
+
+    - name: Configure Apache virtual host
+      replace:
+        path: /etc/apache2/sites-available/000-default.conf
+        regexp: '<VirtualHost \*:80>'
+        replace: '<VirtualHost *:8080>'
+
+    - name: Restart Apache
+      service:
+        name: apache2
+        state: restarted
+
+    - name: Create switching script
+      copy:
+        dest: /usr/local/bin/switch-website.sh
+        mode: '0755'
+        content: |
+          #!/bin/bash
+
+          HOUR=$(date +%H)
+
+          if [ $((10#$HOUR / 2 % 2)) -eq 0 ]; then
+              cp /var/www/tanya.html /var/www/html/index.html
+          else
+              cp /var/www/heena.html /var/www/html/index.html
+          fi
+
+          systemctl reload apache2
+
+    - name: Schedule website switching
+      cron:
+        name: "Switch website every 2 hours"
+        minute: "0"
+        hour: "*/2"
+        job: "/usr/local/bin/switch-website.sh"
