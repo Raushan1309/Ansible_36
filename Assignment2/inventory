@@ -1,8 +1,0 @@
-[workers]
-worker1 ansible_host=51.21.130.219
-worker2 ansible_host=13.62.128.240
-worker3 ansible_host=13.51.176.81
-
-[all:vars]
-ansible_user=ubuntu
-ansible_ssh_private_key_file=/home/arjun/Downloads/ansible-key.pem
