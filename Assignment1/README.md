@@ -1,303 +1,244 @@
-# Ansible Nginx, Apache and Website Rotation
-
-## Team Members
-
-* Sumit
-* Sonali
-* Suraj
-
-## Objective
-
-The objective of this assignment is to:
-
-1. Install Nginx on more than 2 worker nodes.
-2. Make sure Nginx logs do not use more than 1 GB of storage.
-3. Create websites for all team members.
-4. Display each website for 2 hours.
-5. Switch to the next website after every 2 hours.
-6. Install Apache on all worker nodes.
-7. Configure Nginx as a reverse proxy for Apache.
-8. Execute Ansible commands one by one on worker nodes.
-9. Understand different Ansible strategies.
+# 🎯 ANSIBLE ASSIGNMENT-1: UserManager Project
 
 ---
 
-## Team Websites
+## 📝 Project Overview
+This project is a **comprehensive User & Project Management System** implemented using **Ansible Adhoc Commands**.
+It demonstrates advanced **user management, team collaboration, project directories, and secure permissions**.
 
-Three websites were created:
+**Key Features:**
+- User & Team management
+- Custom UID & login shells
+- Password policies & sudo access
+- Advanced directory structure with team/project sharing
+- Fine-grained security & permission matrix
 
-* Sumit Website
-* Sonali Website
-* Suraj Website
+---
 
-Website rotation:
+## 👥 Team Structure
 
-```text
-First 2 hours  → Sumit Website
-Next 2 hours   → Sonali Website
-Next 2 hours   → Suraj Website
-```
+| Team Name       | Description                  | Users (3 each)          |
+|-----------------|------------------------------|------------------------|
+| `dev-team`      | Development Team             | dev1, dev2, dev3       |
+| `devops-team`   | DevOps Team                  | devops1, devops2, devops3 |
+| `admin-group`   | Admins with sudo privileges  | admin1, admin2, admin3 |
+
+---
+
+## 🔧 Advanced User Management
+
+- Custom UID starting from **2000**
+- Different login shells based on team role
+- Password policy with expiry
+- Sudo access only for `admin-group`
+
+**Example Ansible Adhoc Command to Add User:**
 
 
-## 1. Check Worker Node OS
+ansible web -i inventory.ini -m user -a "name=dev1 uid=2000 groups=dev-team shell=/bin/bash state=present"
 
-Command used:
 
-```bash
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------
+
+## 1.Create Teams / Groups
+
+You have three groups: dev-team, devops-team, admin-group
+
 ![alt text](./images/image.png)
 
-## 4. Install Nginx
 
-Nginx was installed on all worker nodes using the Ansible `apt` module.
+## 2.Add Users (with custom UID and login shells)
 
-```bash
-ansible workers -i inventory.ini -b -m apt -a "name=nginx state=present update_cache=yes"
-```
+You need 3 users per team, UID starting from 2000, and different shells.
+
+Dev01:
 
 ![alt text](./images/image-1.png)
 
----
-
-## 2. Start Nginx Service
-
-```bash
-ansible workers -i inventory.ini -b -m service -a "name=nginx state=started enabled=yes"
-```
+Dev02:
 
 ![alt text](./images/image-2.png)
 
----
-
-## 3. Check Nginx Logs
-
-Nginx logs were checked using:
-
-```bash
-ansible workers -i inventory.ini -b -m shell -a "ls -lh /var/log/nginx/"
-```
+Dev03:
 
 ![alt text](./images/image-3.png)
 
----
+## 3.create devops users
 
-## 4. Configure Nginx Log Rotation
 
-Logrotate was configured so that Nginx log files are rotated before they grow too large.
 
-```bash
-ansible workers -i inventory.ini -b -m apt -a "name=logrotate state=present"
-```
+Three users are created for the DevOps team.
 
-Nginx logrotate configuration was added.
+User	UID	Group	Shell
+devops01	2003	devops-team	/usr/bin/zsh
+devops02	2004	devops-team	/usr/bin/zsh
+devops03	2005	devops-team	/usr/bin/zsh
 
 ![alt text](./images/image-4.png)
 
----
-
-## 5. Create Team Websites
-
-Directories were created for all team members:
-
-```text
-/var/www/sumit
-/var/www/sonali
-/var/www/suraj
-```
-
 ![alt text](./images/image-5.png)
-
----
-
-## 6. Create Website Content
-
-### Sumit Website
 
 ![alt text](./images/image-6.png)
 
-### Sonali Website
+## 4.Create Admin Users
+
+Three users are created for the Admin group.
+
+User	UID	Group	Shell
+admin01	2006	admin-group	/bin/sh
+admin02	2007	admin-group	/bin/sh
+admin03	2008	admin-group	/bin/sh
 
 ![alt text](./images/image-7.png)
 
-### Suraj Website
-
 ![alt text](./images/image-8.png)
 
----
-## 7. Install Apache
+![alt text](./images/image-9.png)
 
-Apache was installed on all worker nodes.
-
-```bash
-ansible workers -i inventory.ini -b -m apt -a "name=apache2 state=present update_cache=yes"
-```
-
-![alt text](./imagesimage-9.png)
-
----
-
-## 8. Start Apache
-
-```bash
-ansible workers -i inventory.ini -b -m service -a "name=apache2 state=started enabled=yes"
-```
+## 5.Verify All Users and UIDs
 
 ![alt text](./images/image-10.png)
 
----
-
-## 9. Configure Apache on Port 8080
-
-Apache was configured to listen on port `8080`.
-
-The default port `80` was used by Nginx.
+## 6.Verify Login Shells
 
 ![alt text](./images/image-11.png)
----
 
-## 10. Test Apache
+## 7.Configure Password Policy
 
-Apache was tested using:
+A password policy is configured for users.
 
-```bash
-ansible workers -i inventory.ini -b -m shell -a "curl -s http://127.0.0.1:8080"
-```
+Example policy:
+
+Minimum password age: 1 day
+Maximum password age: 30 days
+Warning period: 7 days
+
 ![alt text](./images/image-12.png)
----
 
-## 11. Configure Nginx as Reverse Proxy
+## 8.Configure Sudo Access
+Sudo access is provided to:
 
-Nginx was configured to forward client requests to Apache.
-
-```text
-Client
-   |
-   v
- Nginx :80
-   |
-   v
-Apache :8080
-   |
-   v
- Website
-```
-
-Nginx configuration was tested using:
-
-```bash
-ansible workers -i inventory.ini -b -m command -a "nginx -t"
-```
+devops-team
+admin-group
 
 ![alt text](./images/image-13.png)
 
----
+## 9.Create Personal Workspaces
 
-## 12. Test Reverse Proxy
-
-The reverse proxy was tested using:
-
-```bash
-ansible workers -i inventory.ini -b -m shell -a "curl -s http://127.0.0.1"
-```
-
-The request was successfully forwarded from Nginx to Apache.
-
-![alt text](./images/image-14.png)
-
----
-
-## 13. Website Rotation
-
-The websites were configured to change after every 2 hours.
-
-```text
-00:00 - 02:00  → Sumit
-02:00 - 04:00  → Sonali
-04:00 - 06:00  → Suraj
-
-06:00 - 08:00  → Sumit
-08:00 - 10:00  → Sonali
-10:00 - 12:00  → Suraj
-```
-
-![alt text](./images/image-15.png)
-
----
-
-# Ansible Execution Strategy
-
-The worker nodes were updated one by one instead of running on all nodes at the same time.
-
-The `--forks 1` option was used with Ad-Hoc commands.
+Each user gets a personal workspace inside their home directory.
 
 Example:
 
-```bash
-ansible workers -i inventory.ini --forks 1 -b -m service -a "name=nginx state=restarted"
-```
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/home/dev01/workspace state=directory owner=dev01 group=dev-team mode=0750"
+
+The same structure is created for all users.
+
+Permission:
+
+Owner  -> Full Access
+Group  -> Read + Execute
+Others -> No Access
+
+## 10.Create Team Collaboration Directories
+
+Base directory:
+
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/teams state=directory owner=root group=root mode=0755"
+![alt text](./images/image-14.png)
+
+Development
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/teams/development state=directory owner=root group=dev-team mode=2775"
+![alt text](./images/image-15.png)
+
+DevOps
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/teams/devops state=directory owner=root group=devops-team mode=2775"
 ![alt text](./images/image-16.png)
 
-This makes the execution happen one worker at a time.
-
----
-
-## Ansible Strategies
-
-### Linear Strategy
-
-The linear strategy waits for all hosts to complete the current task before moving to the next task.
-
-```text
-Task 1 → Worker 1 → Worker 2 → Worker 3
-Task 2 → Worker 1 → Worker 2 → Worker 3
-```
+Admin
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/teams/admin state=directory owner=root group=admin-group mode=2775"
 ![alt text](./images/image-17.png)
----
 
-### Free Strategy
+## 11.Create Project Directories
 
-The free strategy allows a worker to continue with the next task without waiting for other workers.
+Three projects are created:
 
----
-
-### Serial Strategy
-
-Serial strategy updates a limited number of workers at a time.
-
-For example:
-
-```text
-serial: 1
-```
-
-means one worker is updated at a time.
-
----
-
-### Host Pinned Strategy
-
-Host pinned strategy keeps task execution associated with the same host while using free-style execution.
-
----
-
-
-
-Website test:
-
-```bash
-ansible workers -i inventory.ini -b -m shell -a "curl -s http://127.0.0.1"
-```
+WebApp
+API
+Mobile
+Create Projects Base Directory
 
 ![alt text](./images/image-18.png)
 
-Browser Access:
-
-Open http:///
-
-Refresh every 2 hours → site rotates:
+WebApp
 
 ![alt text](./images/image-19.png)
----
 
-## Conclusion
+API
 
-In this assignment, Nginx and Apache were installed on multiple worker nodes using Ansible Ad-Hoc commands. Nginx was configured as a reverse proxy for Apache. Websites for Sumit, Sonali, and Suraj were created and configured for 2-hour rotation. Nginx log rotation was also configured to control log storage. Worker nodes were updated one by one using Ansible execution options.
+![alt text](./images/image-20.png)
+
+Mobile
+
+![alt text](./images/image-21.png)
+
+Project Matrix
+Project	Project Lead	Assigned Team
+WebApp	dev01	dev-team
+API	devops01	devops-team
+Mobile	admin01	admin-group
+
+## 12.Create Shared Resources Directory
+
+All teams should have read/write access.
+
+Permission:
+
+Owner  -> Full Access
+Group  -> Full Access
+Others -> Read + Execute
+
+All users are members of all-teams.
+
+![alt text](./images/image-22.png)
+
+## 13.Shared Resources
+
+Requirement:
+
+All teams read/write access
+
+![alt text](./images/image-23.png)
+
+## 14.Archive: All users read-only access
+
+![alt text](./images/image-24.png)
+
+![alt text](./images/image-25.png)
+
+## 15.Create Admin Area
+
+Only the admin-group should have full access.
+
+ansible servers -i inventory -b -m ansible.builtin.file -a "path=/srv/admin-area state=directory owner=root group=admin-group mode=2770"
+
+Permission:
+
+Owner  -> Full Access
+Admin Group -> Full Access
+Others -> No Access
+
+![alt text](./images/image-26.png)
+
+
+
+
+
+
+
+
+
+
