@@ -96,13 +96,12 @@ The steps are:
 
 
 From Browser:
-
+```
 http://<ec2-public-ip>:8080/Spring3HibernateApp/
-
 ```
-![alt text](./images/image1.png)
 
-```
+<img width="1427" height="477" alt="image" src="https://github.com/user-attachments/assets/2d37ed68-8f7c-4100-a056-adbac1b22755" />
+
 
 🎯 Key Takeaways
 
