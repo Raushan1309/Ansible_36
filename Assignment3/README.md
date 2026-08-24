@@ -91,11 +91,6 @@ The steps are:
         sleep 5
         /opt/apache-tomcat-7.0.108/bin/startup.sh
 
-```
-▶️ Run the Playbook
-```
-ansible-playbook -i inventory.ini site.yml
-```
 
 <img width="1423" height="704" alt="image" src="https://github.com/user-attachments/assets/6b37146e-973d-4a38-b086-d1091df67d26" />
 
