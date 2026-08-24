@@ -97,7 +97,9 @@ The steps are:
 ansible-playbook -i inventory.ini site.yml
 ```
 
-![alt text](./images/image.png)
+<img width="1423" height="704" alt="image" src="https://github.com/user-attachments/assets/6b37146e-973d-4a38-b086-d1091df67d26" />
+
+
 From Browser:
 
 http://<ec2-public-ip>:8080/Spring3HibernateApp/
