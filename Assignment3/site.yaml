@@ -1,0 +1,59 @@
+---
+- name: Setup Spring3HibernateApp
+  hosts: worker1
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install MySQL
+      apt:
+        name: mysql-server
+        state: present
+
+    - name: Install JDK 11
+      apt:
+        name: openjdk-11-jdk
+        state: present
+
+    - name: Install Maven
+      apt:
+        name: maven
+        state: present
+
+    - name: Clone Spring3HibernateApp repository
+      git:
+        repo: "https://github.com/opstree/spring3hibernate.git"
+        dest: /opt/Spring3HibernateApp
+        version: HEAD
+
+    - name: Build WAR using Maven
+      command: mvn clean package -DskipTests
+      args:
+        chdir: /opt/Spring3HibernateApp
+
+    - name: Download Tomcat 7.0.108
+      get_url:
+        url: https://archive.apache.org/dist/tomcat/tomcat-7/v7.0.108/bin/apache-tomcat-7.0.108.tar.gz
+        dest: /tmp/apache-tomcat-7.0.108.tar.gz
+
+    - name: Extract Tomcat
+      unarchive:
+        src: /tmp/apache-tomcat-7.0.108.tar.gz
+        dest: /opt/
+        remote_src: yes
+        creates: /opt/apache-tomcat-7.0.108
+
+    - name: Copy WAR to Tomcat webapps
+      copy:
+        src: /opt/Spring3HibernateApp/target/Spring3HibernateApp.war
+        dest: /opt/apache-tomcat-7.0.108/webapps/Spring3HibernateApp.war
+        remote_src: yes
+
+    - name: Start Tomcat
+      shell: |
+        /opt/apache-tomcat-7.0.108/bin/shutdown.sh || true
+        sleep 5
+        /opt/apache-tomcat-7.0.108/bin/startup.sh
