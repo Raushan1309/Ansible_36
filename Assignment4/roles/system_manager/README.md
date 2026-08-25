@@ -14,12 +14,9 @@ This role helps you **manage system packages, users, git repos, and folder struc
 
 🚀 How to Run
 
-'''
 ansible-playbook -i inventory. ini site. yml
 
-'''
-![alt text](./images/image.png)
-
+<img width="1126" height="95" alt="image" src="https://github.com/user-attachments/assets/412ed1f2-1564-4460-ab4d-94eadacce0c1" />
 
 🔍 Verification (Without SSH)
 
