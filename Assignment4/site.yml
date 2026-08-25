@@ -1,0 +1,6 @@
+---
+- name: Configure VM with system_manager role
+  hosts: web
+  become: yes
+  roles:
+    - system_manager

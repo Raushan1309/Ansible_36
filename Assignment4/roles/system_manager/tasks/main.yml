@@ -1,0 +1,57 @@
+---
+# 1. Install required packages
+- name: Install system packages
+  apt:
+    name: "{{ system_packages }}"
+    state: present
+    update_cache: yes
+  become: yes
+
+# 2. Manage system users
+- name: Create system users
+  user:
+    name: "{{ item.name }}"
+    shell: "{{ item.shell }}"
+    groups: "{{ item.groups | default('') }}"
+    state: present
+  loop: "{{ system_users }}"
+  become: yes
+
+- name: Add SSH keys for users
+  authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_key }}"
+  loop: "{{ system_users }}"
+  when: item.ssh_key is defined
+  become: yes
+
+# 3. Clone Git repositories
+- name: Clone repositories
+  git:
+    repo: "{{ item.repo }}"
+    dest: "{{ item.dest }}"
+    version: master
+    update: yes
+  loop: "{{ git_repositories }}"
+  become: yes
+
+# 4. Create required folder structure
+- name: Create folders
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: "{{ system_folders }}"
+  become: yes
+
+# 5. Set timezone
+- name: Set system timezone
+  timezone:
+    name: "{{ timezone }}"
+  become: yes
+
+# 6. Set hostname
+- name: Set system hostname
+  hostname:
+    name: "{{ hostname }}"
+  become: yes

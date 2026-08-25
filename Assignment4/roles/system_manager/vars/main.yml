@@ -1,0 +1,29 @@
+---
+# Software list
+system_packages:
+  - git
+  - curl
+  - vim
+  - tree
+
+# Users to create
+system_users:
+  - name: devuser
+    shell: /bin/bash
+    groups: sudo
+    ssh_key: "ssh-rsa AAAAB3Nz..."
+
+# Git repos to clone
+git_repositories:
+  - repo: "https://github.com/ansible/ansible-examples.git"
+    dest: "/opt/repos/ansible-examples"
+
+# Folder structure
+system_folders:
+  - /opt/projects
+  - /opt/logs
+  - /var/data
+
+# Other settings
+timezone: "Asia/Kolkata"
+hostname: "dev-server"
