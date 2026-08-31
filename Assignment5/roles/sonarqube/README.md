@@ -56,9 +56,7 @@ This repository contains **5 structured assignments**, each focusing on differen
 
 
 ---
-![alt text](./images/image.png)
 
-![alt text](./images/image-1.png)
 
 ## 🎯 Key Highlights
 ✅ End-to-end automation using Ansible
