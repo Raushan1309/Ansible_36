@@ -1,0 +1,10 @@
+---
+ubuntu_packages:
+  - unzip
+  - wget
+  - curl
+
+centos_packages:
+  - unzip
+  - wget
+  - curl

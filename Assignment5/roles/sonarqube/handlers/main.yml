@@ -1,0 +1,9 @@
+---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: yes
+
+- name: Restart SonarQube
+  ansible.builtin.service:
+    name: "{{ sonarqube_service_name }}"
+    state: restarted

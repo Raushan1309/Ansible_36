@@ -1,0 +1,20 @@
+[Unit]
+Description=SonarQube Service
+After=network.target
+
+[Service]
+Type=simple
+
+User={{ sonarqube_user }}
+Group={{ sonarqube_group }}
+
+ExecStart={{ sonarqube_home }}/bin/linux-x86-64/sonar.sh console
+
+Restart=always
+RestartSec=10
+
+LimitNOFILE=131072
+LimitNPROC=8192
+
+[Install]
+WantedBy=multi-user.target

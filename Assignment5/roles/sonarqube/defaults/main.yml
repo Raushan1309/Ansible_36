@@ -1,0 +1,24 @@
+---
+sonarqube_version: "9.9.6.92038"
+
+sonarqube_user: sonar
+sonarqube_group: sonar
+
+sonarqube_install_dir: /opt
+sonarqube_home: "/opt/sonarqube-{{ sonarqube_version }}"
+
+sonarqube_port: 9000
+
+sonarqube_web_host: "0.0.0.0"
+sonarqube_web_context: ""
+
+sonarqube_download_url: "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-{{ sonarqube_version }}.zip"
+
+sonarqube_java_package_ubuntu: openjdk-17-jdk
+sonarqube_java_package_centos: java-17-openjdk
+
+sonarqube_database_url: "jdbc:postgresql://localhost:5432/sonarqube"
+sonarqube_database_username: sonar
+sonarqube_database_password: sonar
+
+sonarqube_service_name: sonarqube

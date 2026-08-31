@@ -1,0 +1,14 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+
+- name: Install required packages on Ubuntu
+  ansible.builtin.apt:
+    name: "{{ ubuntu_packages }}"
+    state: present
+
+- name: Install Java on Ubuntu
+  ansible.builtin.apt:
+    name: "{{ sonarqube_java_package_ubuntu }}"
+    state: present

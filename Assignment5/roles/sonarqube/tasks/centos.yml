@@ -1,0 +1,10 @@
+---
+- name: Install required packages on CentOS
+  ansible.builtin.yum:
+    name: "{{ centos_packages }}"
+    state: present
+
+- name: Install Java on CentOS
+  ansible.builtin.yum:
+    name: "{{ sonarqube_java_package_centos }}"
+    state: present
